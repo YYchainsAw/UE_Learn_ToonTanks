@@ -14,34 +14,43 @@ class TOONTANKS_API ABasePawn : public APawn
 public:
 	// Sets default values for this pawn's properties
 	ABasePawn();
-	
+
 	void HandleDestruction();
 
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
-public:	
+public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
-private:	
+private:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "组件",meta = (AllowPrivateAccess = true))
 	class UCapsuleComponent* CapsuleComp;
-	
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "组件",meta = (AllowPrivateAccess = true))	
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "组件",meta = (AllowPrivateAccess = true))
 	UStaticMeshComponent* BaseMesh;
-	
+
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "组件",meta = (AllowPrivateAccess = true))
 	UStaticMeshComponent* TurretMesh;
-	
+
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "组件",meta = (AllowPrivateAccess = true))
 	USceneComponent* ProjectileSpawnPoint;
-	
+
+	UPROPERTY(EditAnywhere, Category = "战斗")
+	class UParticleSystem* DeadParticles;
+
 	UPROPERTY(EditDefaultsOnly, Category = "战斗")
 	TSubclassOf<class AProjectile> ProjectileClass;
+
+	UPROPERTY(EditAnywhere, Category = "战斗")
+	class USoundBase* DeathSound;
+
+	UPROPERTY(EditAnywhere, Category = "战斗")
+	TSubclassOf<class UCameraShakeBase> DeathCameraShakeClass;
 protected:
-	void RotateTurret(FVector LookAtTarget);	
-	
+	void RotateTurret(FVector LookAtTarget);
+
 	void Fire();
 };

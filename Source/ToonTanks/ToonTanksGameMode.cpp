@@ -16,22 +16,25 @@ void AToonTanksGameMode::BeginPlay()
 
 void AToonTanksGameMode::HandleGameStart()
 {
+	TargetTowers = GetTargetTowerCount();
 	Tank = Cast<ATank>(UGameplayStatics::GetPlayerPawn(this, 0));
 	toontanksPlayerController = Cast<AToonTanksPlayerController>(UGameplayStatics::GetPlayerController(this, 0));
-	
+
+	StartGame();
+
 	if (toontanksPlayerController)
 	{
 		toontanksPlayerController->SetPlayerEnabledState(false);
-		
+
 		FTimerHandle PlayerEnableTimerHandle;
 		FTimerDelegate PlayerEnableTimerDelegate = FTimerDelegate::CreateUObject(
-			toontanksPlayerController, 
-			&AToonTanksPlayerController::SetPlayerEnabledState, 
+			toontanksPlayerController,
+			&AToonTanksPlayerController::SetPlayerEnabledState,
 			true
 		);
-		
+
 		GetWorldTimerManager().SetTimer(
-			PlayerEnableTimerHandle, 
+			PlayerEnableTimerHandle,
 			PlayerEnableTimerDelegate,
 			StartDelay,
 			false
@@ -39,19 +42,32 @@ void AToonTanksGameMode::HandleGameStart()
 	}
 }
 
+int32 AToonTanksGameMode::GetTargetTowerCount()
+{
+	TArray<AActor*> Towers;
+	UGameplayStatics::GetAllActorsOfClass(this, ATower::StaticClass(), Towers);
+	return Towers.Num();
+}
+
 void AToonTanksGameMode::ActorDied(AActor* DeadActor)
 {
 	if (DeadActor == Tank)
 	{
 		Tank->HandleDestruction();
-		
+
 		if (toontanksPlayerController)
 		{
 			toontanksPlayerController->SetPlayerEnabledState(false);
 		}
+		GameOver(false);
 	}
 	else if (ATower* DestroyedTower = Cast<ATower>(DeadActor))
 	{
 		DestroyedTower->HandleDestruction();
+		TargetTowers--;
+		if (TargetTowers <= 0)
+		{
+			GameOver(true);
+		}
 	}
 }
