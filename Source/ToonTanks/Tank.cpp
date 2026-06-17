@@ -37,7 +37,6 @@ void ATank::Tick(float DeltaTime)
 	{
 		FHitResult HitResult;
 		TankPlayerController->GetHitResultUnderCursor(ECC_Visibility, false, HitResult);
-		DrawDebugSphere(GetWorld(), HitResult.ImpactPoint, 25.f, 12, FColor::Red);
 		RotateTurret(HitResult.ImpactPoint);
 	}
 }

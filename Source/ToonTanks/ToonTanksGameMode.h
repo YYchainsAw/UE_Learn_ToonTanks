@@ -22,4 +22,10 @@ protected:
 	
 private:
 	class ATank* Tank;
+	
+	class AToonTanksPlayerController* toontanksPlayerController;
+	
+	float StartDelay = 3.f;
+	
+	void HandleGameStart();
 };
