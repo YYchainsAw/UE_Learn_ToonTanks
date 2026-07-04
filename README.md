@@ -95,6 +95,6 @@ Saved/
 
 ## 开发说明
 
-- Visual Studio 解决方案文件不会提交到仓库，需要时可以从 `ToonTanks.uproject` 重新生成。
+- Visual Studio解决方案文件不会提交到仓库，需要时可以从 `ToonTanks.uproject` 重新生成。
 - `Binaries/`、`Intermediate/`、`Saved/` 等生成目录不要加入版本控制。
 - 需要提交的是 C++ 源码、Unreal 配置、地图、蓝图，以及运行项目所需的资源文件。
